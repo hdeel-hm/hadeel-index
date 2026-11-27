@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>هديل | مستشارة حلول رقمية وأتمتة بيانات سلوك المستهلك</title>
+    <meta property="og:title" content="HM | استخبارات السوق وحاسبة العائد الاستثماري" />
+<meta property="og:description" content="منهجية استشارية متكاملة تجمع بين اقتصاديات التسعير الحديثة وأتمتة تحليل سلوك المستهلك." />
+<meta property="og:image" content="https://hdeel-hm.github.io/hadeel-index/preview.png" />
+<meta property="og:url" content="https://hdeel-hm.github.io/hadeel-index/" />
+    
     <style>
         :root {
             --bg-dark: #090d16;
@@ -198,10 +203,11 @@
         document.getElementById('requestModal').style.display = "none";
     }
     function sendToLinkedIn() {
-        const name = document.getElementById('clientName').value.trim() || "شريك أعمال";
-        const company = document.getElementById('companyName').value.trim() || "شركة مهتمة";
+          const name = document.getElementById('clientName').value.trim();
+  const company = document.getElementById('companyName').value.trim();
+  if (!name || !company) { alert("يرجى إدخال الاسم واسم الشركة أولاً."); return; }
+          const messageText = `مرحباً أستاذة هديل، أنا ${name} من (${company}).\nأرغب في الحصول على: ${currentPlan}`;
         
-        const messageText = `مرحباً أستاذة هديل،\nأنا ${name} من (${company}).\nأرغب في الحصول على: ${currentPlan} للوصول إلى منظومة استخبارات السوق.`;
         
         navigator.clipboard.writeText(messageText).then(() => {
             alert("تم نسخ رسالة الطلب بنجاح! سيتم توجيهك الآن إلى حساب LinkedIn لإرسالها.");
